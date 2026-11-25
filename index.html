@@ -773,6 +773,30 @@
 
     .monthly-badge.videos .big-num { color: var(--video); }
     .monthly-badge.jokes .big-num { color: #f57c00; }
+    .monthly-badge.writes .big-num { color: var(--accent); }
+    .write-streak { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #d35400; }
+    .write-streak[hidden] { display: none; }
+    .write-btn {
+      height: 22px;
+      min-width: 22px;
+      padding: 0 5px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--accent);
+      background: none;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .day-cell:not(.empty):hover .write-btn, .write-btn.on { opacity: 1; }
+    .write-btn.on { background: rgba(0,113,227,.14); border: 1px solid transparent; }
+    .annot-line.write .annot-num { color: var(--accent); }
 
     /* ─── NAV ROW ─── */
 
@@ -1217,6 +1241,7 @@
       .monthly-badge { text-align: center; }
       .cell-btns { top: 4px; right: auto; left: 3px; flex-direction: column; align-items: flex-start; gap: 2px; }
       .joke-btn { height: 16px; min-width: 16px; padding: 0 3px; font-size: 9px; line-height: 14px; opacity: 1; }
+      .write-btn { height: 16px; min-width: 16px; padding: 0 3px; font-size: 9px; line-height: 14px; opacity: 1; }
       .gig-mark { height: 16px; min-width: 16px; padding: 0 2px; font-size: 9px; line-height: 14px; }
       .subtab-btn { padding: 10px 10px; }
       .vlist { padding: 6px 4px; }
@@ -1727,6 +1752,12 @@
         <span class="big-num" id="totalNum">0</span>
         <span data-i18n="hrsWritten">hrs written</span>
       </div>
+      <div class="monthly-badge writes">
+        <span data-i18n="thisMonth">This month</span><br>
+        <span class="big-num" id="writeTotalNum">0</span>
+        <span data-i18n="timesWriting">times writing</span>
+        <span class="write-streak" id="writeStreak" hidden></span>
+      </div>
       <div class="monthly-badge videos">
         <span data-i18n="thisMonth">This month</span><br>
         <span class="big-num" id="vidTotalNum">0</span>
@@ -2117,7 +2148,7 @@
     en: {
       language: 'Language',
       siteTitle: "Comedy Hours  - Don't break the chain",
-      byline: 'Track the hours you spend writing comedy — one ✕ per hour.', bylineNoHours: 'Track your jokes, edited videos and gigs.', footerNoHours: '🤣 jokes written &nbsp;&middot;&nbsp; 🎬 videos edited &nbsp;&middot;&nbsp; 🎤 gigs &nbsp;&middot;&nbsp; Data saved automatically',
+      byline: 'Track the hours you spend writing comedy — one ✕ per hour.', bylineNoHours: 'Track your jokes, edited videos and gigs.', footerNoHours: '✍️ times writing (click +1, right-click −1) &nbsp;&middot;&nbsp; 🤣 jokes written &nbsp;&middot;&nbsp; 🎬 videos edited &nbsp;&middot;&nbsp; 🎤 gigs &nbsp;&middot;&nbsp; Data saved automatically',
       addNote: '+ note', profile: 'Profile', guideDownload: '📄 Guide (PDF)', guideTip: 'Download the user guide as a PDF',
       modalTitle: 'Who is using the tracker?', modalSub: 'Choose your profile. This browser will remember it.',
       passwordTitle: 'Password for {name}', passwordSub: 'You only need it once on each browser, or when changing profile.',
@@ -2127,7 +2158,7 @@
       jokesEmpty: 'No jokes written this month. Add them with 🤣 in the calendar.', jokesCount: '{n} jokes', jokesCount_one: '{n} joke',
       sendToDevelop: '→ To Develop', sendToDevelopTip: 'Send to Videos to Develop', sentToDevelop: '✓ Sent',
       moveToEdit: '→ To Edit', moveToEditTip: 'Move to Videos to Edit', close: 'Close',
-      thisMonth: 'This month', hrsWritten: 'hrs written', videosEdited: 'videos edited',
+      thisMonth: 'This month', hrsWritten: 'hrs written', timesWriting: 'times writing', writeTip: 'Times you sat down to write: click +1, right-click or long-press −1', writeStreak: '🔥 {n} days in a row', videosEdited: 'videos edited',
       tabCalendar: 'Calendar', tabVideos: 'Videos', tabNotes: 'Notes', tabTrainings: 'Trainings',
       subDocs: 'Documents', subGenerator: 'Generator', genAll: '🎲 Generate all', genFrom: 'From', genTo: 'to',
       genWord: 'Word', genWordBtn: 'Random word', genNumber: 'Number', genNumberBtn: 'Random number',
@@ -2193,7 +2224,7 @@
     es: {
       language: 'Idioma',
       siteTitle: 'Comedy Hours  - No rompas la cadena',
-      byline: 'Registra las horas que dedicas a escribir comedia: una ✕ por hora.', bylineNoHours: 'Lleva el control de tus chistes, vídeos editados y actuaciones.', footerNoHours: '🤣 chistes escritos &nbsp;&middot;&nbsp; 🎬 vídeos editados &nbsp;&middot;&nbsp; 🎤 actuaciones &nbsp;&middot;&nbsp; Los datos se guardan automáticamente',
+      byline: 'Registra las horas que dedicas a escribir comedia: una ✕ por hora.', bylineNoHours: 'Lleva el control de tus chistes, vídeos editados y actuaciones.', footerNoHours: '✍️ veces escribiendo (clic +1, clic derecho −1) &nbsp;&middot;&nbsp; 🤣 chistes escritos &nbsp;&middot;&nbsp; 🎬 vídeos editados &nbsp;&middot;&nbsp; 🎤 actuaciones &nbsp;&middot;&nbsp; Los datos se guardan automáticamente',
       addNote: '+ nota', profile: 'Perfil', guideDownload: '📄 Guía (PDF)', guideTip: 'Descargar la guía de uso en PDF',
       modalTitle: '¿Quién usa el tracker?', modalSub: 'Elige tu perfil. Este navegador lo recordará.',
       passwordTitle: 'Contraseña de {name}', passwordSub: 'Solo la necesitas una vez en cada navegador, o al cambiar de perfil.',
@@ -2203,7 +2234,7 @@
       jokesEmpty: 'Ningún chiste escrito este mes. Añádelos con 🤣 en el calendario.', jokesCount: '{n} chistes', jokesCount_one: '{n} chiste',
       sendToDevelop: '→ Por desarrollar', sendToDevelopTip: 'Enviar a Vídeos por desarrollar', sentToDevelop: '✓ Enviado',
       moveToEdit: '→ Por editar', moveToEditTip: 'Mover a Vídeos por editar', close: 'Cerrar',
-      thisMonth: 'Este mes', hrsWritten: 'hrs escritas', videosEdited: 'vídeos editados',
+      thisMonth: 'Este mes', hrsWritten: 'hrs escritas', timesWriting: 'veces escribiendo', writeTip: 'Veces que te has puesto a escribir: clic +1, clic derecho o pulsación larga −1', writeStreak: '🔥 {n} días seguidos', videosEdited: 'vídeos editados',
       tabCalendar: 'Calendario', tabVideos: 'Vídeos', tabNotes: 'Notas', tabTrainings: 'Entrenamientos',
       subDocs: 'Documentos', subGenerator: 'Generador', genAll: '🎲 Generar todo', genFrom: 'De', genTo: 'a',
       genWord: 'Palabra', genWordBtn: 'Palabra aleatoria', genNumber: 'Número', genNumberBtn: 'Número aleatorio',
@@ -2269,7 +2300,7 @@
     pt: {
       language: 'Idioma',
       siteTitle: 'Comedy Hours  - Não quebre a corrente',
-      byline: 'Registre as horas que você dedica a escrever comédia: um ✕ por hora.', bylineNoHours: 'Acompanhe suas piadas, vídeos editados e apresentações.', footerNoHours: '🤣 piadas escritas &nbsp;&middot;&nbsp; 🎬 vídeos editados &nbsp;&middot;&nbsp; 🎤 apresentações &nbsp;&middot;&nbsp; Os dados são salvos automaticamente',
+      byline: 'Registre as horas que você dedica a escrever comédia: um ✕ por hora.', bylineNoHours: 'Acompanhe suas piadas, vídeos editados e apresentações.', footerNoHours: '✍️ vezes escrevendo (clique +1, clique direito −1) &nbsp;&middot;&nbsp; 🤣 piadas escritas &nbsp;&middot;&nbsp; 🎬 vídeos editados &nbsp;&middot;&nbsp; 🎤 apresentações &nbsp;&middot;&nbsp; Os dados são salvos automaticamente',
       addNote: '+ nota', profile: 'Perfil', guideDownload: '📄 Guia (PDF)', guideTip: 'Baixar o guia de uso em PDF',
       modalTitle: 'Quem está usando o tracker?', modalSub: 'Escolha o seu perfil. Este navegador vai lembrar dele.',
       passwordTitle: 'Senha de {name}', passwordSub: 'Você só precisa dela uma vez em cada navegador, ou ao trocar de perfil.',
@@ -2279,7 +2310,7 @@
       jokesEmpty: 'Nenhuma piada escrita este mês. Adicione-as com 🤣 no calendário.', jokesCount: '{n} piadas', jokesCount_one: '{n} piada',
       sendToDevelop: '→ Para desenvolver', sendToDevelopTip: 'Enviar para Vídeos para desenvolver', sentToDevelop: '✓ Enviado',
       moveToEdit: '→ Para editar', moveToEditTip: 'Mover para Vídeos para editar', close: 'Fechar',
-      thisMonth: 'Este mês', hrsWritten: 'hrs escritas', videosEdited: 'vídeos editados',
+      thisMonth: 'Este mês', hrsWritten: 'hrs escritas', timesWriting: 'vezes escrevendo', writeTip: 'Vezes que você sentou para escrever: clique +1, clique direito ou toque longo −1', writeStreak: '🔥 {n} dias seguidos', videosEdited: 'vídeos editados',
       tabCalendar: 'Calendário', tabVideos: 'Vídeos', tabNotes: 'Notas', tabTrainings: 'Treinos',
       subDocs: 'Documentos', subGenerator: 'Gerador', genAll: '🎲 Gerar tudo', genFrom: 'De', genTo: 'a',
       genWord: 'Palavra', genWordBtn: 'Palavra aleatória', genNumber: 'Número', genNumberBtn: 'Número aleatório',
@@ -2345,7 +2376,7 @@
     fr: {
       language: 'Langue',
       siteTitle: 'Comedy Hours  - Ne brise pas la chaîne',
-      byline: 'Note les heures que tu passes à écrire de la comédie : une ✕ par heure.', bylineNoHours: 'Suis tes blagues, tes vidéos montées et tes scènes.', footerNoHours: '🤣 blagues écrites &nbsp;&middot;&nbsp; 🎬 vidéos montées &nbsp;&middot;&nbsp; 🎤 scènes &nbsp;&middot;&nbsp; Données enregistrées automatiquement',
+      byline: 'Note les heures que tu passes à écrire de la comédie : une ✕ par heure.', bylineNoHours: 'Suis tes blagues, tes vidéos montées et tes scènes.', footerNoHours: '✍️ séances d’écriture (clic +1, clic droit −1) &nbsp;&middot;&nbsp; 🤣 blagues écrites &nbsp;&middot;&nbsp; 🎬 vidéos montées &nbsp;&middot;&nbsp; 🎤 scènes &nbsp;&middot;&nbsp; Données enregistrées automatiquement',
       addNote: '+ note', profile: 'Profil', guideDownload: '📄 Guide (PDF)', guideTip: 'Télécharger le guide d’utilisation en PDF',
       modalTitle: 'Qui utilise le tracker ?', modalSub: 'Choisis ton profil. Ce navigateur s’en souviendra.',
       passwordTitle: 'Mot de passe de {name}', passwordSub: 'Il ne te sera demandé qu’une fois par navigateur, ou en changeant de profil.',
@@ -2355,7 +2386,7 @@
       jokesEmpty: 'Aucune blague écrite ce mois-ci. Ajoute-les avec 🤣 dans le calendrier.', jokesCount: '{n} blagues', jokesCount_one: '{n} blague',
       sendToDevelop: '→ À développer', sendToDevelopTip: 'Envoyer vers Vidéos à développer', sentToDevelop: '✓ Envoyé',
       moveToEdit: '→ À monter', moveToEditTip: 'Déplacer vers Vidéos à monter', close: 'Fermer',
-      thisMonth: 'Ce mois-ci', hrsWritten: 'h écrites', videosEdited: 'vidéos montées',
+      thisMonth: 'Ce mois-ci', hrsWritten: 'h écrites', timesWriting: 'séances d’écriture', writeTip: 'Séances d’écriture : clic +1, clic droit ou appui long −1', writeStreak: '🔥 {n} jours d’affilée', videosEdited: 'vidéos montées',
       tabCalendar: 'Calendrier', tabVideos: 'Vidéos', tabNotes: 'Notes', tabTrainings: 'Entraînements',
       subDocs: 'Documents', subGenerator: 'Générateur', genAll: '🎲 Tout générer', genFrom: 'De', genTo: 'à',
       genWord: 'Mot', genWordBtn: 'Mot au hasard', genNumber: 'Nombre', genNumberBtn: 'Nombre au hasard',
@@ -2876,6 +2907,73 @@
     const ed = edited.slice(0, Math.max(0, v));
     if (!h && !n && !v) { delete data[dk]; }
     else { data[dk] = { hours: h, note: n, videos: v, ...(ed.length ? { edited: ed } : {}) }; }
+  }
+
+  /* ── Writing sessions: how many times you sat down to write each day ── */
+  function writes(dk) {
+    return Number(data.writes?.[dk]) || 0;
+  }
+
+  function setWrites(dk, n) {
+    const all = { ...(data.writes || {}) };
+    if (n > 0) all[dk] = n;
+    else delete all[dk];
+    if (Object.keys(all).length) data.writes = all;
+    else delete data.writes;
+  }
+
+  function writeLabel(dk) {
+    const n = writes(dk);
+    return n > 0 ? `✍️ ${n}` : '✍️';
+  }
+
+  function weekWrites(monday) {
+    let n = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      n += writes(dateKey(d.getFullYear(), d.getMonth(), d.getDate()));
+    }
+    return n;
+  }
+
+  // Days in a row with at least one session, ending today (or yesterday, if today is still empty).
+  function writeStreak() {
+    const d = new Date();
+    const key = () => dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+    if (!writes(key())) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (writes(key()) > 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function updateWriteTotals() {
+    const prefix = dateKey(yr, mo, 1).slice(0, 8);
+    const month = Object.entries(data.writes || {})
+      .filter(([dk]) => dk.startsWith(prefix)).reduce((sum, [, n]) => sum + (Number(n) || 0), 0);
+    document.getElementById('writeTotalNum').textContent = month;
+    const streak = writeStreak();
+    const el = document.getElementById('writeStreak');
+    el.hidden = streak < 2;
+    el.textContent = streak >= 2 ? t('writeStreak', { n: streak }) : '';
+    document.querySelectorAll('.week-row').forEach((row, w) => {
+      const first = row.querySelector('.day-cell:not(.empty)');
+      const out = document.getElementById(`ww${w}`);
+      if (!out || !first) return;
+      const [y, m, d] = first.dataset.dk.split('-').map(Number);
+      const monday = new Date(y, m - 1, d - ((new Date(y, m - 1, d).getDay() + 6) % 7));
+      out.textContent = weekWrites(monday);
+    });
+  }
+
+  function changeWrites(btn, delta) {
+    const dk = btn.dataset.dk;
+    const n = Math.max(0, writes(dk) + delta);
+    if (n === writes(dk)) return;
+    setWrites(dk, n);
+    save();
+    btn.textContent = writeLabel(dk);
+    btn.classList.toggle('on', n > 0);
+    updateWriteTotals();
   }
 
   function vidLabel(dk) {
@@ -4416,6 +4514,30 @@
       openJokePanel(cell, cell.dataset.dk);
     });
 
+    const writeBtn = cell.querySelector('.write-btn');
+    if (writeBtn) {
+      let wTimer = null, wLongFired = false;
+      writeBtn.addEventListener('click', function(e) { e.stopPropagation(); changeWrites(this, +1); });
+      writeBtn.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!wLongFired) changeWrites(this, -1);
+      });
+      writeBtn.addEventListener('touchstart', function(e) {
+        e.stopPropagation();
+        clearTimeout(longPressTimer);
+        wLongFired = false;
+        wTimer = setTimeout(() => { wLongFired = true; changeWrites(writeBtn, -1); }, 500);
+      }, { passive: true });
+      writeBtn.addEventListener('touchmove', function() { clearTimeout(wTimer); });
+      writeBtn.addEventListener('touchend', function(e) {
+        e.stopPropagation();
+        e.preventDefault(); // suppress the synthetic click
+        clearTimeout(wTimer);
+        if (!wLongFired) changeWrites(writeBtn, +1);
+      });
+    }
+
     const vidBtn = cell.querySelector('.vid-btn');
     if (vidBtn) {
       let vidTimer = null, vidLongFired = false;
@@ -5302,6 +5424,7 @@
             <div class="day-cell${isToday ? ' today' : ''}${gigsOn(dk).length ? ' has-gig' : ''}" data-dk="${dk}">
               <span class="day-num">${day}</span>
               <div class="cell-btns">
+                <button class="write-btn${writes(dk) ? ' on' : ''}" data-dk="${dk}" title="${t('writeTip')}">${writeLabel(dk)}</button>
                 ${gigMarkHtml(dk)}
                 <button class="joke-btn${jokesOn(dk).length ? ' on' : ''}" data-dk="${dk}" title="${t('jokeTip')}">${jokeLabel(dk)}</button>
                 <button class="vid-btn${vids(dk) > 0 ? ' on' : ''}" data-dk="${dk}" title="${esc(vidTitle(dk)).replace(/"/g, '&quot;')}">${vidLabel(dk)}</button>
@@ -5315,6 +5438,10 @@
       const wv = weekVids(weekStart(w, offset));
       cells += `
         <div class="week-annot">
+          <div class="annot-line vid write">
+            <span class="annot-num" id="ww${w}">${weekWrites(weekStart(w, offset))}</span>
+            <span class="annot-unit">✍️</span>
+          </div>
           <div class="annot-line vid">
             <span class="annot-num" id="wv${w}">${wv}</span>
             <span class="annot-unit">${t('unitVids')}</span>
@@ -5334,6 +5461,7 @@
     document.querySelectorAll('.day-cell:not(.empty)').forEach(bindCell);
     if (calSubTab !== 'jokes') jokeYm = { y: yr, m: mo };
     updateJokeTotals();
+    updateWriteTotals();
     renderJokes();
     renderPlan();
     renderVideos();
