@@ -259,6 +259,7 @@
     }
     .gig-head[hidden], .gig-section[hidden] { display: none; }
     .todo-sub-head { margin-top: 32px; }
+    .plan-icon-btn.to-reserve { color: var(--text-2); }
     #gigsEmpty { color: rgba(255,255,255,.8); padding: 12px 0; }
     #gigsEmpty[hidden] { display: none; }
     .gig-date-input {
@@ -1241,6 +1242,8 @@
       .monthly-badge { text-align: center; }
       .cell-btns { top: 4px; right: auto; left: 3px; flex-direction: column; align-items: flex-start; gap: 2px; }
       .joke-btn { height: 16px; min-width: 16px; padding: 0 3px; font-size: 9px; line-height: 14px; opacity: 1; }
+      .to-reserve .btn-lbl { display: none; }
+      .plan-icon-btn.to-reserve { font-size: 15px; padding: 2px 5px; }
       .write-btn { height: 16px; min-width: 16px; padding: 0 3px; font-size: 9px; line-height: 14px; opacity: 1; }
       .gig-mark { height: 16px; min-width: 16px; padding: 0 2px; font-size: 9px; line-height: 14px; }
       .subtab-btn { padding: 10px 10px; }
@@ -2009,6 +2012,14 @@
       </form>
       <p class="trial-summary" id="developSummary"></p>
       <div class="vlist" id="developList"></div>
+
+      <h3 class="gig-head todo-sub-head"><span data-i18n="reserveTitle">On hold</span> <span class="subtab-count" id="cntDevelopReserve">0</span></h3>
+      <form class="vadd" id="developReserveAddForm">
+        <input id="developReserveAddInput" class="vadd-input" data-i18n-placeholder="reserveAddPlaceholder" placeholder="Add a video on hold…" autocomplete="off">
+        <button class="vadd-btn" type="submit" data-i18n="add">Add</button>
+      </form>
+      <p class="trial-summary" id="developReserveSummary" hidden></p>
+      <div class="vlist" id="developReserveList"></div>
     </div>
 
     <div id="sub-backlog" class="vpanel">
@@ -2017,6 +2028,13 @@
         <button class="vadd-btn" type="submit" data-i18n="add">Add</button>
       </form>
       <div class="vlist" id="backlogList"></div>
+
+      <h3 class="gig-head todo-sub-head"><span data-i18n="reserveTitle">On hold</span> <span class="subtab-count" id="cntBacklogReserve">0</span></h3>
+      <form class="vadd" id="vReserveAddForm">
+        <input id="vReserveAddInput" class="vadd-input" data-i18n-placeholder="reserveAddPlaceholder" placeholder="Add a video on hold…" autocomplete="off">
+        <button class="vadd-btn" type="submit" data-i18n="add">Add</button>
+      </form>
+      <div class="vlist" id="backlogReserveList"></div>
     </div>
 
     <div id="sub-published" class="vpanel" hidden>
@@ -2217,7 +2235,7 @@
       emptyDevelop: 'No videos to develop yet.', emptyTodo: 'Nothing to do yet.', videosToEditCount: 'Videos to edit: {n}', videosToDevelopCount: 'Videos to develop: {n}',
       checkedSummary: '{n} of {total} checked', moveToBacklogTip: 'Edited — move to Backlog', moveToBacklog: '→ Backlog',
       vidTip: 'Videos edited — click to choose which, right-click −1', pickEdited: '+ Choose from Videos to Edit…', noEditItems: 'Nothing left in Videos to Edit', vidOthers: 'Other videos (not chosen)', unitVids: 'vids', unitHrs: 'hrs',
-      pendingTitle: 'Pending things', pendingAddPlaceholder: 'Add something pending… (paste a list to add several at once)', emptyPending: 'Nothing pending.',
+      reserveTitle: 'On hold', reserveAddPlaceholder: 'Add a video on hold… (paste a list to add several at once)', emptyReserve: 'Nothing on hold.', toReserve: '↓ On hold', toReserveTip: 'Move to On hold (not so convinced)', fromReserveDevelop: '↑ To Develop', fromReserveDevelopTip: 'Back to Videos to Develop', fromReserveBacklog: '↑ Backlog', fromReserveBacklogTip: 'Back to the backlog', subDevelopReserve: 'To Develop · On hold', pendingTitle: 'Pending things', pendingAddPlaceholder: 'Add something pending… (paste a list to add several at once)', emptyPending: 'Nothing pending.',
       recRateTip: '{label} — click to change', recRateNone: 'Not rated', recRateGreen: 'Went well', recRateOrange: 'So-so',
       statsFrom: 'From', statsTo: 'to', statsPublished: '{n} videos published', statsPublished_one: '{n} video published', statsWorked: 'worked', statsSoSo: 'so-so', statsFlopped: 'flopped', statsResetTip: 'Back to the calendar’s month',
     },
@@ -2293,7 +2311,7 @@
       emptyDevelop: 'Aún no hay vídeos por desarrollar.', emptyTodo: 'Aún no hay nada por hacer.', videosToEditCount: 'Vídeos por editar: {n}', videosToDevelopCount: 'Vídeos por desarrollar: {n}',
       checkedSummary: '{n} de {total} marcados', moveToBacklogTip: 'Editado: mover al backlog', moveToBacklog: '→ Backlog',
       vidTip: 'Vídeos editados: clic para elegir cuáles, clic derecho −1', pickEdited: '+ Elegir de Vídeos por editar…', noEditItems: 'No queda nada en Vídeos por editar', vidOthers: 'Otros vídeos (sin elegir)', unitVids: 'vídeos', unitHrs: 'hrs',
-      pendingTitle: 'Cosas pendientes', pendingAddPlaceholder: 'Añade algo pendiente… (pega una lista para añadir varias a la vez)', emptyPending: 'No hay nada pendiente.',
+      reserveTitle: 'En reserva', reserveAddPlaceholder: 'Añade un vídeo en reserva… (pega una lista para añadir varios a la vez)', emptyReserve: 'No hay nada en reserva.', toReserve: '↓ Reserva', toReserveTip: 'Mover a En reserva (no me convence tanto)', fromReserveDevelop: '↑ Por desarrollar', fromReserveDevelopTip: 'Volver a Vídeos por desarrollar', fromReserveBacklog: '↑ Backlog', fromReserveBacklogTip: 'Volver al backlog', subDevelopReserve: 'Por desarrollar · En reserva', pendingTitle: 'Cosas pendientes', pendingAddPlaceholder: 'Añade algo pendiente… (pega una lista para añadir varias a la vez)', emptyPending: 'No hay nada pendiente.',
       recRateTip: '{label}. Haz clic para cambiar', recRateNone: 'Sin valorar', recRateGreen: 'Fue bien', recRateOrange: 'Regular',
       statsFrom: 'Del', statsTo: 'al', statsPublished: '{n} vídeos publicados', statsPublished_one: '{n} vídeo publicado', statsWorked: 'funcionaron', statsSoSo: 'regular', statsFlopped: 'no funcionaron', statsResetTip: 'Volver al mes del calendario',
     },
@@ -2369,7 +2387,7 @@
       emptyDevelop: 'Ainda não há vídeos para desenvolver.', emptyTodo: 'Ainda não há nada a fazer.', videosToEditCount: 'Vídeos para editar: {n}', videosToDevelopCount: 'Vídeos para desenvolver: {n}',
       checkedSummary: '{n} de {total} marcados', moveToBacklogTip: 'Editado: mover para o backlog', moveToBacklog: '→ Backlog',
       vidTip: 'Vídeos editados: clique para escolher quais, clique direito −1', pickEdited: '+ Escolher de Vídeos para editar…', noEditItems: 'Não resta nada em Vídeos para editar', vidOthers: 'Outros vídeos (sem escolher)', unitVids: 'vídeos', unitHrs: 'hrs',
-      pendingTitle: 'Coisas pendentes', pendingAddPlaceholder: 'Adicione algo pendente… (cole uma lista para adicionar várias de uma vez)', emptyPending: 'Nada pendente.',
+      reserveTitle: 'Em reserva', reserveAddPlaceholder: 'Adicione um vídeo em reserva… (cole uma lista para adicionar vários de uma vez)', emptyReserve: 'Nada em reserva.', toReserve: '↓ Reserva', toReserveTip: 'Mover para Em reserva (não convence tanto)', fromReserveDevelop: '↑ Para desenvolver', fromReserveDevelopTip: 'Voltar para Vídeos para desenvolver', fromReserveBacklog: '↑ Backlog', fromReserveBacklogTip: 'Voltar ao backlog', subDevelopReserve: 'Para desenvolver · Em reserva', pendingTitle: 'Coisas pendentes', pendingAddPlaceholder: 'Adicione algo pendente… (cole uma lista para adicionar várias de uma vez)', emptyPending: 'Nada pendente.',
       recRateTip: '{label}. Clique para mudar', recRateNone: 'Sem avaliação', recRateGreen: 'Foi bem', recRateOrange: 'Mais ou menos',
       statsFrom: 'De', statsTo: 'a', statsPublished: '{n} vídeos publicados', statsPublished_one: '{n} vídeo publicado', statsWorked: 'funcionaram', statsSoSo: 'mais ou menos', statsFlopped: 'não funcionaram', statsResetTip: 'Voltar ao mês do calendário',
     },
@@ -2445,7 +2463,7 @@
       emptyDevelop: 'Aucune vidéo à développer pour l’instant.', emptyTodo: 'Rien à faire pour l’instant.', videosToEditCount: 'Vidéos à monter : {n}', videosToDevelopCount: 'Vidéos à développer : {n}',
       checkedSummary: '{n} sur {total} cochées', moveToBacklogTip: 'Montée : déplacer vers le backlog', moveToBacklog: '→ Backlog',
       vidTip: 'Vidéos montées : clic pour choisir lesquelles, clic droit −1', pickEdited: '+ Choisir dans Vidéos à monter…', noEditItems: 'Plus rien dans Vidéos à monter', vidOthers: 'Autres vidéos (non choisies)', unitVids: 'vidéos', unitHrs: 'h',
-      pendingTitle: 'Choses en attente', pendingAddPlaceholder: 'Ajoute quelque chose en attente… (colle une liste pour en ajouter plusieurs)', emptyPending: 'Rien en attente.',
+      reserveTitle: 'En réserve', reserveAddPlaceholder: 'Ajoute une vidéo en réserve… (colle une liste pour en ajouter plusieurs)', emptyReserve: 'Rien en réserve.', toReserve: '↓ Réserve', toReserveTip: 'Mettre en réserve (pas très convaincu)', fromReserveDevelop: '↑ À développer', fromReserveDevelopTip: 'Remettre dans Vidéos à développer', fromReserveBacklog: '↑ Backlog', fromReserveBacklogTip: 'Remettre dans le backlog', subDevelopReserve: 'À développer · En réserve', pendingTitle: 'Choses en attente', pendingAddPlaceholder: 'Ajoute quelque chose en attente… (colle une liste pour en ajouter plusieurs)', emptyPending: 'Rien en attente.',
       recRateTip: '{label}. Clique pour changer', recRateNone: 'Pas évalué', recRateGreen: 'A bien marché', recRateOrange: 'Moyen',
       statsFrom: 'Du', statsTo: 'au', statsPublished: '{n} vidéos publiées', statsPublished_one: '{n} vidéo publiée', statsWorked: 'ont marché', statsSoSo: 'moyennes', statsFlopped: 'ratées', statsResetTip: 'Revenir au mois du calendrier',
     },
@@ -3706,7 +3724,8 @@
     const sched = schedule();
     const slotSort = s => s.y * 1000 + s.m * 10 + s.w;
     // Everything else (unscheduled, future week, or still grey) stays in the backlog.
-    const backlog   = videos().filter(v => !isPublished(v, sched));
+    const backlog   = videos().filter(v => !isPublished(v, sched) && !v.reserve);
+    const reserve   = videos().filter(v => !isPublished(v, sched) && v.reserve);
     const published = videos().filter(v => isPublished(v, sched))
       .sort((a, b) => slotSort(sched[b.id]) - slotSort(sched[a.id]));
 
@@ -3736,6 +3755,16 @@
       bindVideoRow(el);
       makeDraggable(el, '#backlogList', onBacklogDrop);
     });
+
+    const reserveEl = document.getElementById('backlogReserveList');
+    document.getElementById('cntBacklogReserve').textContent = reserve.length;
+    reserveEl.innerHTML = reserve.length
+      ? reserve.map(v => videoRowHtml(v, sched[v.id], false)).join('')
+      : `<p class="vempty">${t('emptyReserve')}</p>`;
+    reserveEl.querySelectorAll('.plan-item').forEach(el => {
+      bindVideoRow(el);
+      makeDraggable(el, '#backlogReserveList', onBacklogDrop);
+    });
     publishedEl.querySelectorAll('.plan-item').forEach(bindVideoRow);
     renderPubStats();
   }
@@ -3760,6 +3789,7 @@
           ${dot}
           <input class="plan-input" value="${esc(v.title || '').replace(/"/g, '&quot;')}" placeholder="${t('videoTitlePlaceholder')}">
           ${slot ? `<span class="vslot${published ? '' : ' scheduled'}">${published ? '' : t('selectedPrefix')}${slotLabel(slot)}</span>` : ''}
+          ${published ? '' : `<button class="plan-icon-btn to-backlog to-reserve" data-act="reserve" title="${t(v.reserve ? 'fromReserveBacklogTip' : 'toReserveTip')}">${arrowLabel(v.reserve ? 'fromReserveBacklog' : 'toReserve')}</button>`}
           ${recBtnHtml(v.gigs)}
           ${commentBtnHtml(c)}
           <button class="plan-icon-btn" data-act="delete" title="${t('deleteVideo')}">✕</button>
@@ -3776,6 +3806,11 @@
     bindComment(el.querySelector('[data-act="comment"]'), el.querySelector('.plan-comment'), () => id, renderPlan);
     bindRec(el, () => video(id), p => updateVideo(id, p));
 
+    el.querySelector('[data-act="reserve"]')?.addEventListener('click', () => {
+      updateVideo(id, { reserve: video(id)?.reserve ? undefined : true });
+      renderVideos();
+    });
+
     el.querySelector('.plan-input').addEventListener('input', function() {
       updateVideo(id, { title: this.value });
       renderPlan();
@@ -3791,7 +3826,7 @@
   }
 
   function onBacklogDrop() {
-    const order = [...document.querySelectorAll('#backlogList .plan-item')].map(n => n.dataset.vid);
+    const order = [...document.querySelectorAll('#backlogList .plan-item, #backlogReserveList .plan-item')].map(n => n.dataset.vid);
     const inList = new Set(order);
     setVideos([...order.map(video).filter(Boolean), ...videos().filter(v => !inList.has(v.id))]);
     save();
@@ -4263,7 +4298,13 @@
                     summary: list => t('videosToEditCount', { n: list.length }), toBacklog: true };
   const DEVELOP = { key: 'develop', listId: 'developList', countId: 'cntDevelop', summaryId: 'developSummary',
                     placeholderKey: 'videoPlaceholder', emptyKey: 'emptyDevelop', noCheck: true, toEdit: true, recordings: true,
-                    summary: list => t('videosToDevelopCount', { n: list.length }) };
+                    summary: list => t('videosToDevelopCount', { n: list.length }),
+                    move: { to: () => DEVELOP_RESERVE, label: 'toReserve', tip: 'toReserveTip' } };
+  // Videos to Develop › On hold: the ideas that don't convince you so much.
+  const DEVELOP_RESERVE = { key: 'developReserve', listId: 'developReserveList', countId: 'cntDevelopReserve', summaryId: 'developReserveSummary',
+                    placeholderKey: 'videoPlaceholder', emptyKey: 'emptyReserve', noCheck: true, recordings: true,
+                    summary: () => '',
+                    move: { to: () => DEVELOP, label: 'fromReserveDevelop', tip: 'fromReserveDevelopTip' } };
   const TODO  = { key: 'todos', listId: 'todoList',  countId: 'cntTodo',  summaryId: 'todoSummary',
                   placeholderKey: 'todoPlaceholder', emptyKey: 'emptyTodo' };
   // Second list under the main to-do: things pending (waiting on someone, someday…).
@@ -4304,7 +4345,24 @@
 
   const renderTrial = () => renderChecklist(TRIAL);
   const renderEdit    = () => renderChecklist(EDIT);
-  const renderDevelop = () => renderChecklist(DEVELOP);
+  const renderDevelop = () => { renderChecklist(DEVELOP); renderChecklist(DEVELOP_RESERVE); };
+
+  // "↓ Reserva" → arrow + label; phones show just the arrow.
+  function arrowLabel(key) {
+    const [arrow, ...rest] = t(key).split(' ');
+    return `${esc(arrow)}<span class="btn-lbl"> ${esc(rest.join(' '))}</span>`;
+  }
+
+  // Moves an item between two lists as it is (same id, so gig and joke links stay).
+  function moveCheckItem(from, to, id) {
+    const item = checkItems(from).find(x => x.id === id);
+    if (!item) return;
+    setCheckItems(from, checkItems(from).filter(x => x.id !== id));
+    setCheckItems(to, [...checkItems(to), item]);
+    save();
+    renderChecklist(from);
+    renderChecklist(to);
+  }
   const renderTodo  = () => renderChecklist(TODO);
   const renderPending = () => renderChecklist(PENDING);
 
@@ -4322,6 +4380,7 @@
               <input class="plan-input" value="${esc(item.title || '').replace(/"/g, '&quot;')}" placeholder="${t(cfg.placeholderKey)}">
               ${cfg.toEdit ? `<button class="plan-icon-btn to-backlog" data-act="to-edit" title="${t('moveToEditTip')}">${t('moveToEdit')}</button>` : ''}
               ${cfg.toBacklog ? `<button class="plan-icon-btn to-backlog" data-act="to-backlog" title="${t('moveToBacklogTip')}">${t('moveToBacklog')}</button>` : ''}
+              ${cfg.move ? `<button class="plan-icon-btn to-backlog to-reserve" data-act="move" title="${t(cfg.move.tip)}">${arrowLabel(cfg.move.label)}</button>` : ''}
               ${cfg.recordings ? recBtnHtml(item.gigs) : ''}
               ${commentBtnHtml(item.comment)}
               <button class="plan-icon-btn" data-act="delete" title="${t('delete')}">✕</button>
@@ -4352,6 +4411,7 @@
         renderChecklist(cfg);
       });
       row.querySelector('[data-act="to-backlog"]')?.addEventListener('click', () => moveCheckItemToBacklog(cfg, id));
+      row.querySelector('[data-act="move"]')?.addEventListener('click', () => moveCheckItem(cfg, cfg.move.to(), id));
       row.querySelector('[data-act="to-edit"]')?.addEventListener('click', () => {
         const item = checkItems(cfg).find(t => t.id === id);
         const title = (item?.title || '').trim();
@@ -4779,7 +4839,7 @@
 
   // Titles of everything (library videos and video lists) that lists this gig as a recording.
   function videosRecordedAt(gigId) {
-    const lists = [videos(), checkItems(TRIAL), checkItems(EDIT), checkItems(DEVELOP)];
+    const lists = [videos(), checkItems(TRIAL), checkItems(EDIT), checkItems(DEVELOP), checkItems(DEVELOP_RESERVE)];
     return lists.flat().filter(v => (v.gigs || []).includes(gigId)).map(v => (v.title || '').trim() || '—');
   }
 
@@ -4879,7 +4939,7 @@
 
   /* ── Jokes performed at a gig: picked from the Videos lists (default: To Develop) ── */
   const JOKE_SOURCES = [
-    ['develop', 'subDevelop'], ['edit', 'subEdit'], ['backlog', 'subBacklog'],
+    ['develop', 'subDevelop'], ['developReserve', 'subDevelopReserve'], ['edit', 'subEdit'], ['backlog', 'subBacklog'],
     ['published', 'subPublished'], ['trial', 'subTrial'], ['written', 'subJokes'],
   ];
   // Written jokes are first drafts: not offered here, but older links to them still show.
@@ -4889,6 +4949,7 @@
     const sched = schedule();
     switch (src) {
       case 'develop':   return checkItems(DEVELOP);
+      case 'developReserve': return checkItems(DEVELOP_RESERVE);
       case 'edit':      return checkItems(EDIT);
       case 'trial':     return checkItems(TRIAL);
       case 'backlog':   return videos().filter(v => !isPublished(v, sched));
@@ -5600,6 +5661,8 @@
     bindAddForm('trialAddForm', 'trialAddInput', t => addCheckItem(TRIAL, t), renderTrial);
     bindAddForm('editAddForm', 'editAddInput', t => addCheckItem(EDIT, t), renderEdit);
     bindAddForm('developAddForm', 'developAddInput', t => addCheckItem(DEVELOP, t), renderDevelop);
+    bindAddForm('developReserveAddForm', 'developReserveAddInput', t => addCheckItem(DEVELOP_RESERVE, t), renderDevelop);
+    bindAddForm('vReserveAddForm', 'vReserveAddInput', t => addVideo(t, '', { reserve: true }), () => { renderVideos(); renderPlan(); });
     bindAddForm('todoAddForm', 'todoAddInput', t => addCheckItem(TODO, t), renderTodo);
     bindAddForm('pendingAddForm', 'pendingAddInput', t => addCheckItem(PENDING, t), renderPending);
 
