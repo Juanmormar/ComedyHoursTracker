@@ -241,6 +241,21 @@
     .bold-btn.on { color: #fff; background: var(--accent); border-color: var(--accent); }
 
     /* Delete confirmation */
+    .edit-move { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
+    .edit-move[hidden] { display: none; }
+    .edit-move .modal-btn { flex: 1; padding-left: 8px; padding-right: 8px; }
+    .edit-pos { flex: 0 0 auto; min-width: 64px; text-align: center; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .plan-title {
+      display: block;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-radius: 4px;
+    }
+    .plan-title:hover { background: var(--hover-bg); }
+    .plan-title.empty { color: var(--text-3); }
     .confirm-msg { font-size: 15px; line-height: 1.5; color: var(--text-2); margin-bottom: 20px; overflow-wrap: anywhere; }
     .modal-btn.danger { background: #d70015; color: #fff; }
 
@@ -1728,6 +1743,24 @@
   </div>
 </div>
 
+<div id="editModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal-card edit-card">
+    <h2 class="modal-title" id="editModalTitle" data-i18n="editTitle">Edit</h2>
+    <form id="editForm">
+      <input id="editInput" class="modal-input" autocomplete="off">
+      <div class="edit-move" id="editMove">
+        <button type="button" class="modal-btn secondary" id="editUp" data-i18n="moveUp">↑ Up</button>
+        <span class="edit-pos" id="editPos"></span>
+        <button type="button" class="modal-btn secondary" id="editDown" data-i18n="moveDown">↓ Down</button>
+      </div>
+      <div class="modal-choices">
+        <button type="button" class="modal-btn secondary" id="editCancel" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="modal-btn" data-i18n="save">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="confirmModal" class="modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
   <div class="modal-card">
     <h2 class="modal-title" id="confirmTitle" data-i18n="confirmTitle">Are you sure?</h2>
@@ -2178,7 +2211,7 @@
       addNote: '+ note', profile: 'Profile', guideDownload: '📄 Guide (PDF)', guideTip: 'Download the user guide as a PDF',
       modalTitle: 'Who is using the tracker?', modalSub: 'Choose your profile. This browser will remember it.',
       passwordTitle: 'Password for {name}', passwordSub: 'You only need it once on each browser, or when changing profile.',
-      passwordPlaceholder: 'Password', passwordWrong: 'Wrong password. Try again.', cancel: 'Cancel', enter: 'Enter',
+      passwordPlaceholder: 'Password', passwordWrong: 'Wrong password. Try again.', cancel: 'Cancel', enter: 'Enter', editTitle: 'Edit', save: 'Save', moveUp: '↑ Up', moveDown: '↓ Down', positionOf: '{n} of {total}', tapToEdit: 'Click to edit',
       jokesWritten: 'jokes written', subCalendar: 'Calendar', subJokes: 'Written jokes', jokeTip: 'Jokes written — click to add or view them',
       jokePlaceholder: 'Which joke did you write?', jokeTitlePlaceholder: 'Untitled joke',
       jokesEmpty: 'No jokes written this month. Add them with 🤣 in the calendar.', jokesCount: '{n} jokes', jokesCount_one: '{n} joke',
@@ -2254,7 +2287,7 @@
       addNote: '+ nota', profile: 'Perfil', guideDownload: '📄 Guía (PDF)', guideTip: 'Descargar la guía de uso en PDF',
       modalTitle: '¿Quién usa el tracker?', modalSub: 'Elige tu perfil. Este navegador lo recordará.',
       passwordTitle: 'Contraseña de {name}', passwordSub: 'Solo la necesitas una vez en cada navegador, o al cambiar de perfil.',
-      passwordPlaceholder: 'Contraseña', passwordWrong: 'Contraseña incorrecta. Vuelve a intentarlo.', cancel: 'Cancelar', enter: 'Entrar',
+      passwordPlaceholder: 'Contraseña', passwordWrong: 'Contraseña incorrecta. Vuelve a intentarlo.', cancel: 'Cancelar', enter: 'Entrar', editTitle: 'Editar', save: 'Guardar', moveUp: '↑ Subir', moveDown: '↓ Bajar', positionOf: '{n} de {total}', tapToEdit: 'Clic para editar',
       jokesWritten: 'chistes escritos', subCalendar: 'Calendario', subJokes: 'Chistes escritos', jokeTip: 'Chistes escritos: haz clic para añadirlos o verlos',
       jokePlaceholder: '¿Qué chiste has escrito?', jokeTitlePlaceholder: 'Chiste sin título',
       jokesEmpty: 'Ningún chiste escrito este mes. Añádelos con 🤣 en el calendario.', jokesCount: '{n} chistes', jokesCount_one: '{n} chiste',
@@ -2330,7 +2363,7 @@
       addNote: '+ nota', profile: 'Perfil', guideDownload: '📄 Guia (PDF)', guideTip: 'Baixar o guia de uso em PDF',
       modalTitle: 'Quem está usando o tracker?', modalSub: 'Escolha o seu perfil. Este navegador vai lembrar dele.',
       passwordTitle: 'Senha de {name}', passwordSub: 'Você só precisa dela uma vez em cada navegador, ou ao trocar de perfil.',
-      passwordPlaceholder: 'Senha', passwordWrong: 'Senha incorreta. Tente novamente.', cancel: 'Cancelar', enter: 'Entrar',
+      passwordPlaceholder: 'Senha', passwordWrong: 'Senha incorreta. Tente novamente.', cancel: 'Cancelar', enter: 'Entrar', editTitle: 'Editar', save: 'Salvar', moveUp: '↑ Subir', moveDown: '↓ Descer', positionOf: '{n} de {total}', tapToEdit: 'Clique para editar',
       jokesWritten: 'piadas escritas', subCalendar: 'Calendário', subJokes: 'Piadas escritas', jokeTip: 'Piadas escritas: clique para adicioná-las ou vê-las',
       jokePlaceholder: 'Qual piada você escreveu?', jokeTitlePlaceholder: 'Piada sem título',
       jokesEmpty: 'Nenhuma piada escrita este mês. Adicione-as com 🤣 no calendário.', jokesCount: '{n} piadas', jokesCount_one: '{n} piada',
@@ -2406,7 +2439,7 @@
       addNote: '+ note', profile: 'Profil', guideDownload: '📄 Guide (PDF)', guideTip: 'Télécharger le guide d’utilisation en PDF',
       modalTitle: 'Qui utilise le tracker ?', modalSub: 'Choisis ton profil. Ce navigateur s’en souviendra.',
       passwordTitle: 'Mot de passe de {name}', passwordSub: 'Il ne te sera demandé qu’une fois par navigateur, ou en changeant de profil.',
-      passwordPlaceholder: 'Mot de passe', passwordWrong: 'Mot de passe incorrect. Réessaie.', cancel: 'Annuler', enter: 'Entrer',
+      passwordPlaceholder: 'Mot de passe', passwordWrong: 'Mot de passe incorrect. Réessaie.', cancel: 'Annuler', enter: 'Entrer', editTitle: 'Modifier', save: 'Enregistrer', moveUp: '↑ Monter', moveDown: '↓ Descendre', positionOf: '{n} sur {total}', tapToEdit: 'Clique pour modifier',
       jokesWritten: 'blagues écrites', subCalendar: 'Calendrier', subJokes: 'Blagues écrites', jokeTip: 'Blagues écrites : clique pour les ajouter ou les voir',
       jokePlaceholder: 'Quelle blague as-tu écrite ?', jokeTitlePlaceholder: 'Blague sans titre',
       jokesEmpty: 'Aucune blague écrite ce mois-ci. Ajoute-les avec 🤣 dans le calendrier.', jokesCount: '{n} blagues', jokesCount_one: '{n} blague',
@@ -3132,6 +3165,62 @@
     document.addEventListener('selectionchange', refreshBoldState);
   }
 
+  /* ── Titles open in a small editor (no accidental edits), which also moves the row up/down ── */
+  function titleHtml(title, placeholder) {
+    const text = (title || '').trim();
+    return `<button type="button" class="plan-input plan-title${text ? '' : ' empty'}" data-act="title" title="${t('tapToEdit')}">${esc(text || placeholder)}</button>`;
+  }
+
+  let titleEditor = null;   // { onSave, move: { step(dir), pos() } | null }
+  function openTitleEditor({ title, placeholder, onSave, move }) {
+    titleEditor = { onSave, move };
+    const input = document.getElementById('editInput');
+    input.value = title || '';
+    input.placeholder = placeholder || '';
+    document.getElementById('editMove').hidden = !move;
+    refreshEditMove();
+    document.getElementById('editModal').classList.add('visible');
+    requestAnimationFrame(() => { input.focus(); input.select(); });
+  }
+  function refreshEditMove() {
+    const move = titleEditor?.move;
+    if (!move) return;
+    const { n, total } = move.pos();
+    document.getElementById('editPos').textContent = t('positionOf', { n, total });
+    document.getElementById('editUp').disabled = n <= 1;
+    document.getElementById('editDown').disabled = n >= total;
+  }
+  function closeTitleEditor(saveIt) {
+    const ed = titleEditor;
+    titleEditor = null;
+    document.getElementById('editModal').classList.remove('visible');
+    if (saveIt && ed) ed.onSave(document.getElementById('editInput').value.trim());
+  }
+  function initTitleEditor() {
+    const modal = document.getElementById('editModal');
+    document.getElementById('editForm').addEventListener('submit', (e) => { e.preventDefault(); closeTitleEditor(true); });
+    document.getElementById('editCancel').addEventListener('click', () => closeTitleEditor(false));
+    modal.addEventListener('mousedown', (e) => { if (e.target === modal) closeTitleEditor(false); });
+    const step = (dir) => { titleEditor?.move?.step(dir); refreshEditMove(); };
+    document.getElementById('editUp').addEventListener('click', () => step(-1));
+    document.getElementById('editDown').addEventListener('click', () => step(1));
+    document.addEventListener('keydown', (e) => {
+      if (titleEditor && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeTitleEditor(false); }
+    }, true);
+  }
+
+  // Swap an item with its neighbour inside a list (array of objects with id).
+  function swapInList(list, id, dir, sameGroup = () => true) {
+    const i = list.findIndex(x => x.id === id);
+    if (i < 0) return null;
+    let j = i + dir;
+    while (j >= 0 && j < list.length && !sameGroup(list[j])) j += dir;
+    if (j < 0 || j >= list.length) return null;
+    const next = [...list];
+    [next[i], next[j]] = [next[j], next[i]];
+    return next;
+  }
+
   /* ── "Are you sure?" before deleting anything ── */
   let confirmResolve = null;
   function askConfirm(message) {
@@ -3761,7 +3850,6 @@
 
     backlogEl.querySelectorAll('.plan-item').forEach(el => {
       bindVideoRow(el);
-      makeDraggable(el, '#backlogList', onBacklogDrop);
     });
 
     const reserveEl = document.getElementById('backlogReserveList');
@@ -3771,7 +3859,6 @@
       : `<p class="vempty">${t('emptyReserve')}</p>`;
     reserveEl.querySelectorAll('.plan-item').forEach(el => {
       bindVideoRow(el);
-      makeDraggable(el, '#backlogReserveList', onBacklogDrop);
     });
     publishedEl.querySelectorAll('.plan-item').forEach(bindVideoRow);
     renderPubStats();
@@ -3793,9 +3880,8 @@
     return `
       <div class="plan-item${!published && slot ? ' is-selected' : ''}" data-vid="${v.id}">
         <div class="plan-row">
-          ${published ? '' : `<span class="plan-handle" title="${t('dragReorder')}">⋮⋮</span>`}
           ${dot}
-          <input class="plan-input" value="${esc(v.title || '').replace(/"/g, '&quot;')}" placeholder="${t('videoTitlePlaceholder')}">
+          ${titleHtml(v.title, t('videoTitlePlaceholder'))}
           ${slot ? `<span class="vslot${published ? '' : ' scheduled'}">${published ? '' : t('selectedPrefix')}${slotLabel(slot)}</span>` : ''}
           ${published ? '' : `<button class="plan-icon-btn to-backlog to-reserve" data-act="reserve" title="${t(v.reserve ? 'fromReserveBacklogTip' : 'toReserveTip')}">${arrowLabel(v.reserve ? 'fromReserveBacklog' : 'toReserve')}</button>`}
           ${recBtnHtml(v.gigs)}
@@ -3819,9 +3905,29 @@
       renderVideos();
     });
 
-    el.querySelector('.plan-input').addEventListener('input', function() {
-      updateVideo(id, { title: this.value });
-      renderPlan();
+    el.querySelector('[data-act="title"]').addEventListener('click', () => {
+      const v = video(id);
+      if (!v) return;
+      const sched = schedule();
+      const published = isPublished(v, sched);
+      // Same list as on screen: backlog, or its On hold list (Published is ordered by date).
+      const group = x => !isPublished(x, sched) && !!x.reserve === !!v.reserve;
+      openTitleEditor({
+        title: v.title,
+        placeholder: t('videoTitlePlaceholder'),
+        onSave: (title) => { updateVideo(id, { title }); renderVideos(); renderPlan(); },
+        move: published ? null : {
+          step: (dir) => {
+            const next = swapInList(videos(), id, dir, group);
+            if (!next) return;
+            setVideos(next); save(); renderVideos(); renderPlan();
+          },
+          pos: () => {
+            const ids = videos().filter(group).map(x => x.id);
+            return { n: ids.indexOf(id) + 1, total: ids.length };
+          },
+        },
+      });
     });
 
     el.querySelector('[data-act="delete"]').addEventListener('click', async () => {
@@ -4389,9 +4495,8 @@
       ? list.map(item => `
           <div class="plan-item trial-item${item.done ? ' done' : ''}" data-tid="${item.id}">
             <div class="plan-row">
-              <span class="plan-handle" title="${t('dragReorder')}">⋮⋮</span>
               ${cfg.noCheck ? '' : `<input type="checkbox" class="trial-check"${item.done ? ' checked' : ''}>`}
-              <input class="plan-input" value="${esc(item.title || '').replace(/"/g, '&quot;')}" placeholder="${t(cfg.placeholderKey)}">
+              ${titleHtml(item.title, t(cfg.placeholderKey))}
               ${cfg.toEdit ? `<button class="plan-icon-btn to-backlog" data-act="to-edit" title="${t('moveToEditTip')}">${t('moveToEdit')}</button>` : ''}
               ${cfg.toBacklog ? `<button class="plan-icon-btn to-backlog" data-act="to-backlog" title="${t('moveToBacklogTip')}">${t('moveToBacklog')}</button>` : ''}
               ${cfg.move ? `<button class="plan-icon-btn to-backlog to-reserve" data-act="move" title="${t(cfg.move.tip)}">${arrowLabel(cfg.move.label)}</button>` : ''}
@@ -4414,8 +4519,25 @@
         const items = checkItems(cfg), n = items.filter(t => t.done).length;
         document.getElementById(cfg.summaryId).textContent = t('checkedSummary', { n, total: items.length });
       });
-      row.querySelector('.plan-input').addEventListener('input', function() {
-        updateCheckItem(cfg, id, { title: this.value });
+      row.querySelector('[data-act="title"]').addEventListener('click', () => {
+        const item = checkItems(cfg).find(x => x.id === id);
+        if (!item) return;
+        openTitleEditor({
+          title: item.title,
+          placeholder: t(cfg.placeholderKey),
+          onSave: (title) => { updateCheckItem(cfg, id, { title }); renderChecklist(cfg); },
+          move: {
+            step: (dir) => {
+              const next = swapInList(checkItems(cfg), id, dir);
+              if (!next) return;
+              setCheckItems(cfg, next); save(); renderChecklist(cfg);
+            },
+            pos: () => {
+              const list = checkItems(cfg);
+              return { n: list.findIndex(x => x.id === id) + 1, total: list.length };
+            },
+          },
+        });
       });
       row.querySelector('[data-act="delete"]').addEventListener('click', async () => {
         const item = checkItems(cfg).find(x => x.id === id);
@@ -4438,11 +4560,6 @@
       bindCommentToggle(row.querySelector('[data-act="comment"]'), row.querySelector('.plan-comment'),
         comment => updateCheckItem(cfg, id, { comment }));
       if (cfg.recordings) bindRec(row, () => checkItems(cfg).find(x => x.id === id), p => updateCheckItem(cfg, id, p));
-      makeDraggable(row, `#${cfg.listId}`, () => {
-        const byId = Object.fromEntries(checkItems(cfg).map(t => [t.id, t]));
-        setCheckItems(cfg, [...el.querySelectorAll('.trial-item')].map(n => byId[n.dataset.tid]).filter(Boolean));
-        save();
-      });
     });
   }
 
@@ -4747,7 +4864,7 @@
           <select class="gig-date-input gig-time-input" aria-label="${t('gigTime')}" title="${t('gigTime')}">${gigTimeOptions(gig.time)}</select>
           <button type="button" class="gig-show-btn${gig.show ? ' on' : ''}" data-act="show" title="${t('gigShowTip')}" aria-pressed="${gig.show ? 'true' : 'false'}">🎭<span class="gig-show-lbl"> ${t('gigShow')}</span></button>
           ${gig.date === today ? `<span class="gig-today">${t('gigToday')}</span>` : ''}
-          <input class="plan-input" value="${esc(gig.title || '').replace(/"/g, '&quot;')}" placeholder="${t('gigPlacePlaceholder')}">
+          ${titleHtml(gig.title, t('gigPlacePlaceholder'))}
           ${gigVideosHtml(gig.id)}
           <button type="button" class="gig-code" data-act="code" title="${t('gigCodeCopy')}">${esc(codes[gig.id] || '')}</button>
           <button type="button" class="plan-icon-btn joke-link-btn${liveJokeIds(gig.jokes).length ? ' has-jokes' : ''}" data-act="jokes" title="${t('gigJokes')}" aria-label="${t('gigJokes')}">🤣</button>
@@ -4798,9 +4915,15 @@
         updateGig(id, { time: this.value || undefined });
         render();   // re-sorts within the day
       });
-      row.querySelector('.plan-input').addEventListener('input', function() {
-        updateGig(id, { title: this.value });
-        refreshGigCodes();
+      row.querySelector('[data-act="title"]').addEventListener('click', () => {
+        const gig = gigs().find(g => g.id === id);
+        if (!gig) return;
+        openTitleEditor({
+          title: gig.title,
+          placeholder: t('gigPlacePlaceholder'),
+          onSave: (title) => { updateGig(id, { title }); render(); },
+          move: null,   // gigs are ordered by date
+        });
       });
       const codeBtn = row.querySelector('[data-act="code"]');
       codeBtn.addEventListener('click', async () => {
@@ -5138,7 +5261,7 @@
       if (e.key === 'Escape' && !panel.hidden && !confirmResolve) closeGigPanel();
     });
     document.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('#gigPanel, .gig-mark, #confirmModal')) closeGigPanel();
+      if (!e.target.closest('#gigPanel, .gig-mark, #confirmModal, #editModal')) closeGigPanel();
     });
   }
 
@@ -5225,7 +5348,7 @@
       <div class="plan-item joke-item" data-jid="${joke.id}">
         <div class="plan-row">
           ${inPanel ? '' : `<span class="vslot">${jokeDateLabel(joke.dk)}</span>`}
-          <input class="plan-input" value="${esc(joke.title || '').replace(/"/g, '&quot;')}" placeholder="${t('jokeTitlePlaceholder')}">
+          ${titleHtml(joke.title, t('jokeTitlePlaceholder'))}
           ${send}
           ${commentBtnHtml(joke.comment)}
           <button type="button" class="plan-icon-btn" data-act="delete" title="${t('delete')}">✕</button>
@@ -5238,9 +5361,15 @@
     container.querySelectorAll('.joke-item').forEach(row => {
       const id = row.dataset.jid;
       const sendBtn = row.querySelector('[data-act="send"]');
-      row.querySelector('.plan-input').addEventListener('input', function() {
-        updateJoke(id, { title: this.value });
-        if (sendBtn) sendBtn.disabled = !this.value.trim();
+      row.querySelector('[data-act="title"]').addEventListener('click', () => {
+        const joke = jokes().find(j => j.id === id);
+        if (!joke) return;
+        openTitleEditor({
+          title: joke.title,
+          placeholder: t('jokeTitlePlaceholder'),
+          onSave: (title) => { updateJoke(id, { title }); rerender(); },
+          move: null,   // jokes are ordered by day
+        });
       });
       sendBtn?.addEventListener('click', () => {
         sendJokeToDevelop(id);
@@ -5355,7 +5484,7 @@
       if (e.key === 'Escape') closeJokePanel();
     });
     document.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('#jokePanel, .joke-btn, #confirmModal')) closeJokePanel();
+      if (!e.target.closest('#jokePanel, .joke-btn, #confirmModal, #editModal')) closeJokePanel();
     });
   }
 
@@ -5458,7 +5587,7 @@
       if (e.key === 'Escape') closeVidPanel();
     });
     document.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('#vidPanel, .vid-btn, #confirmModal')) closeVidPanel();
+      if (!e.target.closest('#vidPanel, .vid-btn, #confirmModal, #editModal')) closeVidPanel();
     });
   }
 
@@ -5640,6 +5769,7 @@
     bindGigPanel();
     bindPubStats();
     initConfirm();
+    initTitleEditor();
     initBoldTools();
     let startProfile = null;
     try {
