@@ -258,6 +258,20 @@
     #editModal .modal-btn.secondary, #confirmModal .modal-btn.secondary { background: rgba(255,255,255,.6); }
     #editModal .modal-input[hidden], .edit-combo[hidden] { display: none; }
     .edit-combo { display: block; }
+    .edit-status { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
+    .edit-status[hidden] { display: none; }
+    .edit-st {
+      display: flex; align-items: center; gap: 8px;
+      font: inherit; font-size: 13px; color: var(--text);
+      background: rgba(255,255,255,.55);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .edit-st.on { border-color: var(--accent); background: rgba(255,255,255,.9); font-weight: 600; }
+    .edit-st .plan-dot { pointer-events: none; }
     .edit-move { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; }
     .edit-move[hidden] { display: none; }
     .edit-move .modal-btn { flex: 1; padding-left: 8px; padding-right: 8px; }
@@ -1766,6 +1780,7 @@
     <form id="editForm">
       <input id="editInput" class="modal-input" autocomplete="off">
       <div class="combo edit-combo" id="editCombo" hidden></div>
+      <div class="edit-status" id="editStatus" hidden></div>
       <div class="edit-move" id="editMove">
         <button type="button" class="modal-btn secondary" id="editUp" data-i18n="moveUp">↑ Up</button>
         <span class="edit-pos" id="editPos"></span>
@@ -3123,6 +3138,7 @@
   /* ── Video library ── */
 
   const STATUSES = ['gray', 'green', 'purple', 'red'];
+  const STATUS_LEGEND = { gray: 'legendPending', green: 'legendWorked', purple: 'legendSoSo', red: 'legendFlopped' };
   const STATUS_KEY = { gray: 'statusGray', green: 'statusGreen', purple: 'statusPurple', red: 'statusRed' };
   const COMMENT_ICON = '<svg class="comment-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.2 1.1 4.2 3 5.6V21l4.3-2.4c.9.2 1.8.3 2.7.3 5.5 0 10-3.6 10-7.9S17.5 3 12 3z"/><circle cx="8" cy="11" r="1.3" fill="#fff"/><circle cx="12" cy="11" r="1.3" fill="#fff"/><circle cx="16" cy="11" r="1.3" fill="#fff"/></svg>';
 
@@ -3191,8 +3207,24 @@
 
   let titleEditor = null;   // { onSave, move: { step(dir), pos() } | null }
   // picker: { vid, onPick } shows the video search (Upload plan) instead of a plain title field.
-  function openTitleEditor({ title, placeholder, onSave, move, picker }) {
+  // status: { value, onChange } adds the result colour (grey / green / purple / red), applied on Save.
+  function openTitleEditor({ title, placeholder, onSave, move, picker, status }) {
     const input = document.getElementById('editInput');
+    const stEl = document.getElementById('editStatus');
+    stEl.hidden = !status;
+    let pendingStatus = status?.value;
+    if (status) {
+      const draw = () => {
+        stEl.innerHTML = STATUSES.map(st => `<button type="button" class="edit-st${st === pendingStatus ? ' on' : ''}" data-st="${st}"><span class="plan-dot ${st}"></span>${t(STATUS_LEGEND[st])}</button>`).join('');
+      };
+      draw();
+      stEl.onclick = (e) => {
+        const b = e.target.closest('[data-st]');
+        if (!b) return;
+        pendingStatus = b.dataset.st;
+        draw();
+      };
+    }
     const comboEl = document.getElementById('editCombo');
     input.hidden = !!picker;
     comboEl.hidden = !picker;
@@ -3207,6 +3239,11 @@
       input.value = title || '';
       input.placeholder = placeholder || '';
     }
+    const baseSave = onSave;
+    onSave = (value) => {
+      baseSave?.(value);
+      if (status && pendingStatus !== status.value) status.onChange(pendingStatus);
+    };
     titleEditor = { onSave, move };
     document.getElementById('editMove').hidden = !move;
     refreshEditMove();
@@ -3599,9 +3636,14 @@
     el.querySelector('[data-act="title"]')?.addEventListener('click', () => {
       const entry = planEntry(id);
       if (!entry) return;
+      const future = el.closest('.plan-list')?.hasAttribute('data-future');
       openTitleEditor({
         title: video(entry.vid)?.title,
         picker: { vid: entry.vid, onPick: choose },
+        status: future ? null : {
+          value: video(entry.vid)?.status || 'gray',
+          onChange: (st) => { const cur = planEntry(id)?.vid; if (cur) updateVideo(cur, { status: st }); renderPlan(); renderVideos(); },
+        },
         move: {
           step: (dir) => {
             const next = swapInList(planItems(), id, dir, x => x.w === entry.w);
@@ -3997,10 +4039,15 @@
       const published = isPublished(v, sched);
       // Same list as on screen: backlog, or its On hold list (Published is ordered by date).
       const group = x => !isPublished(x, sched) && !!x.reserve === !!v.reserve;
+      const slot = sched[id];
       openTitleEditor({
         title: v.title,
         placeholder: t('videoTitlePlaceholder'),
         onSave: (title) => { updateVideo(id, { title }); renderVideos(); renderPlan(); },
+        status: slot && !slot.future ? {
+          value: v.status || 'gray',
+          onChange: (st) => { updateVideo(id, { status: st }); renderPlan(); renderVideos(); },
+        } : null,
         move: published ? null : {
           step: (dir) => {
             const next = swapInList(videos(), id, dir, group);
